@@ -29,7 +29,9 @@ Default region name: us-east-1
 Default output format: json
 ```
 
-The first two you have to get from the lab's AWS account admin.  The default region should be `us-east-1`, and the default output format should be `json`.
+The first two you have to get from the lab's AWS account administrator.  The admin should make you an [IAM](http://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) user account and grant you the permission of [AmazonS3FullAccess](http://docs.aws.amazon.com/directoryservice/latest/admin-guide/role_s3_full_access.html).
+
+The default region should be `us-east-1`, and the default output format should be `json`.
 
 # Install osxfuse
 You need to have [osxfuse](https://osxfuse.github.io/) installed.  This allows you to mount things on the local file system, without getting involved with the kernel.
