@@ -23,7 +23,7 @@ For these instructions, I will refer to an instance that I just now set up and I
 
 I can SSH to this instance with:
 ```
-ssh -i render-tooblox.pem ec2-user@50.112.42.141
+ssh -i render-tooblox.pem ubuntu@50.112.42.141
 ```
 
 ## Jenkins Setup
