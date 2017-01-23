@@ -50,7 +50,7 @@ Then I was able to access Jenkins at its elastic IP address.  [Here](http://50.1
 
 
 ### Initial Password
-Jenkins starts with a special initial admin password.  I was able to discover this from the SSH terminal using either of these commands:
+Jenkins starts with a special initial password.  I was able to discover this from the SSH terminal using either of these commands:
 ```
 # either
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
@@ -59,8 +59,11 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 cat /var/log/jenkins/jenkins.log
 ```
 
+### Jenkins Startup
+After entering the initial password, I followed the Jenkins startup wizard.  I chose the default set of plugins and created an admin user with a strong password.
+
 ### Docker Group
-For MatlabJobSupport, we want Jenkins to be able to invoke Docker commands.  So we need to put the `jenkins` user into the `docker` group.
+For MatlabJobSupport, we want Jenkins to be able to invoke Docker commands.  So we need to put the `jenkins` user into the `docker` group.  This requires a restart of Jenkins and Docker (but not the whole system).
 
 ```
 sudo gpasswd -a jenkins docker
@@ -68,6 +71,12 @@ sudo service docker restart
 sudo service jenkins restart
 ```
 
+### Jenkins Plugins
+Finally, I installed some Jenkins plugins that will come in handy.
+ - choose Manage Jenkins -> Manage Plugins -> Available
+ - check Embeddable Build Status Plugin
+ - check TAP Plugin
+ - choose Install without Restart
 
 # GitHub Integration
 Test out GitHub integration.  Using advice on this blog, about a similar CI setup with GitHub, Jenkins, and Docker (but not Matlab), and Jenkins official but cryptic docs
