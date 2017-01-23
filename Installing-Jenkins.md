@@ -72,34 +72,51 @@ sudo service jenkins restart
 ```
 
 ### Jenkins Plugins
-Finally, I installed some Jenkins plugins that will come in handy.
+Finally, I installed some more Jenkins plugins that will come in handy.
  - choose Manage Jenkins -> Manage Plugins -> Available
  - check Embeddable Build Status Plugin
  - check TAP Plugin
  - choose Install without Restart
 
 # GitHub Integration
-Test out GitHub integration.  Using advice on this blog, about a similar CI setup with GitHub, Jenkins, and Docker (but not Matlab), and Jenkins official but cryptic docs
-http://www.therightcode.net/use-docker-jenkins-to-run-github-tests/
-https://wiki.jenkins-ci.org/display/JENKINS/GitHub+Plugin
+Now that Jenkins is set up, I am connecting it to GitHub.  I'm taking advice from a blog called [The Right Code](http://www.therightcode.net/use-docker-jenkins-to-run-github-tests/), and the Jenkins [GitHub plugin](https://wiki.jenkins-ci.org/display/JENKINS/GitHub+Plugin)
 
-User access, tokens, etc
-
-Need to create ssh key for jenkins user
+## Create SSH Key Pair for `jenkins` User
+We need an SSH key pair for the `jenkins` user so that Jenkins can authenticate with GitHub.
+```
 sudo passwd jenkins
+# enter a password
 su jenkins
-ssh-keygen -t rsa -b 4096 -C "benjamin.heasly@gmail.com"
+# enter that password
+ssh-keygen -t rsa -b 4096 -C "render.toolbox@gmail.com"
+# enter that password
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_rsa
+# enter that password
 exit
+```
 
-Need to add jenkins ssh key to GitHub
+## Put the SSH public key on GitHub
+Now that we have the key pair, we can register the public key with GitHub.
+
+I am using our "render.toolbox" GitHub account.  But there is nothing special about that account.  The same should work with any account that has access to our GitHub organizations.
+
+```
 su jenkins
+# enter that password
 cat ~/.ssh/id_rsa.pub
 # copy it
 exit
 # GitHub log in as render.toolbox@gmail.com
-# add ssh key
+# paste in new ssh key
+```
+
+Now log in to GitHub as "render.toolbox@gmail.com"
+ - choose Settings -> SSH and GPG Keys
+ - choose New SSH key
+ - title Jenkins
+ - paste in the key from above
+ - choose Add SSH key
 
 Need to connect GitHub and Jenkins
 Add jenkins user to GitHub render toolbox org.
