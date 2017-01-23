@@ -4,9 +4,7 @@ See [[Creating Jenkins Tests]] for more about setting up tests for specific proj
 
 Work in progress.  Coming soon...
 
-# Installing Jenkins
-
-## EC2 Instance
+# EC2 Instance
 We need a server to run Jenkins.  In order for Jenkins to run MatlabJobSupport jobs, the server also needs to have Matlab and Docker installed.
 
 In the Brainard Lab AWS account, we have machine image all set up for this.  It's the AMI called `RTB Jobs 9`.  
@@ -26,10 +24,10 @@ I can SSH to this instance with:
 ssh -i render-tooblox.pem ubuntu@50.112.42.141
 ```
 
-## Jenkins Setup
+# Jenkins Setup
 To set up Jenkins on this instance, I am following the [Jenkins wiki](https://wiki.jenkins-ci.org/display/JENKINS/Installing+Jenkins+on+Ubuntu).  I used the sections "Installation" and "Using Linux iptables for port 80 -> 8080", just as written.
 
-### Installation
+## Installation
 ```
 wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | sudo apt-key add -
 sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
@@ -37,7 +35,7 @@ sudo apt-get update
 sudo apt-get install jenkins
 ```
 
-### Using Linux iptables for port 80 -> 8080
+## Using Linux iptables for port 80 -> 8080
 ```
 #Requests from outside
 sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 8080
@@ -45,11 +43,11 @@ sudo iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 8080
 sudo iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080
 ```
 
-### Browser Test
+## Browser Test
 Then I was able to access Jenkins at its elastic IP address.  [Here](http://50.112.42.141).
 
 
-### Initial Password
+## Initial Password
 Jenkins starts with a special initial password.  I was able to discover this from the SSH terminal using either of these commands:
 ```
 # either
@@ -59,10 +57,10 @@ sudo cat /var/lib/jenkins/secrets/initialAdminPassword
 cat /var/log/jenkins/jenkins.log
 ```
 
-### Jenkins Startup
+## Jenkins Startup
 After entering the initial password, I followed the Jenkins startup wizard.  I chose the default set of plugins and created an admin user with a strong password.
 
-### Docker Group
+## Docker Group
 For MatlabJobSupport, we want Jenkins to be able to invoke Docker commands.  So we need to put the `jenkins` user into the `docker` group.  This requires a restart of Jenkins and Docker (but not the whole system).
 
 ```
@@ -71,7 +69,7 @@ sudo service docker restart
 sudo service jenkins restart
 ```
 
-### Jenkins Plugins
+## Jenkins Plugins
 Finally, I installed some more Jenkins plugins that will come in handy.
  - choose Manage Jenkins -> Manage Plugins -> Available
  - check Embeddable Build Status Plugin
@@ -114,24 +112,36 @@ exit
 Now log in to GitHub as "render.toolbox@gmail.com"
  - choose Settings -> SSH and GPG Keys
  - choose New SSH key
- - title Jenkins
+ - Title "Jenkins"
  - paste in the key from above
  - choose Add SSH key
 
-Need to connect GitHub and Jenkins
-Add jenkins user to GitHub render toolbox org.
-At GitHub user settings, create Person Access Token with sensible scopes:
-repo
-admin:org
-admin:repo_hook
-admin:org_hook
-notifications
-In Jenkins
-Manage Jenkins -> Configure System -> Add GitHub Server
-Add Credentials, Secret Text, Secret: Personal Access Token, name: "GitHub"
-In Credentials drop-down, select "GitHub"
-Test Connection
-Save
+## GitHub Access Token for Jenkins
+From GitHub, create a Person Access Token for Jenkins to use.  This will allow Jenkins to get notified about GitHub commits and and to set build statuses that we can see at GitHub.
+
+Log in to GitHub as "render.toolbox@gmail.com"
+ - choose Settings -> Personal access tokens
+ - choose Generate new token
+ - Token description "Jenkins"
+ - Select scopes:
+   - repo
+   - admin:org
+   - admin:repo_hook
+   - admin:org_hook
+   - notifications
+ - choose Generate token
+ - copy the new token to the clipboard
+
+Now put the token into Jenkins
+ - choose Manage Jenkins -> Configure System -> GitHub -> Add GitHub Server
+ - choose Credentials -> Add -> Jenkins
+ - choose Kind -> Secret Text
+ - Secret, paste in the token copied above
+ - ID "GitHub"
+ - choose Add
+ - in Credentials drop-down, select "GitHub"
+ - choose Test Connection
+ - choose Save
 
 # Test It Out
 Need to set up a job to be triggered by GitHub
