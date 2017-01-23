@@ -1,17 +1,8 @@
-One good use for MatlabJobSupport will be to run automated tests and validations on a remote Jenkins server.  This page is about how to set up Jenkins and Jenkins integration with GitHub and the Matlab test runner.
+One good use for MatlabJobSupport will be to run automated tests and validations on a remote Jenkins server.  This page is about how to install Jenkins and integrate with GitHub and Matlab.
 
 See [[Creating Jenkins Tests]] for more about setting up tests for specific projects.
 
 Work in progress.  Coming soon...
-
-Diagnostics, TAP, and YAML
-http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/
-http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/
-http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/
-http://blogs.mathworks.com/developer/2016/11/17/test-report/
-Jenkins
-http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle
-
 
 # Installing Jenkins
 Need Matlab and Docker on host.
@@ -91,6 +82,13 @@ Status shows in PR discussion
 
 # Matlab Integration
 TAP plugin
+
+http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/
+http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/
+http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/
+http://blogs.mathworks.com/developer/2016/11/17/test-report/
+
+http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle
 
 # Status Badges
 For example, in README.  Or anywhere.
