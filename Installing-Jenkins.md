@@ -116,7 +116,7 @@ Now log in to GitHub as "render.toolbox@gmail.com"
  - paste in the key from above
  - choose Add SSH key
 
-## GitHub Access Token for Jenkins
+## Create a GitHub Access Token for Jenkins
 From GitHub, create a Person Access Token for Jenkins to use.  This will allow Jenkins to get notified about GitHub commits and and to set build statuses that we can see at GitHub.
 
 Log in to GitHub as "render.toolbox@gmail.com"
@@ -132,7 +132,8 @@ Log in to GitHub as "render.toolbox@gmail.com"
  - choose Generate token
  - copy the new token to the clipboard
 
-Now put the token into Jenkins
+## Put Access Token into Jenkins
+Now put the token generated above into Jenkins
  - choose Manage Jenkins -> Configure System -> GitHub -> Add GitHub Server
  - choose Credentials -> Add -> Jenkins
  - choose Kind -> Secret Text
@@ -143,28 +144,32 @@ Now put the token into Jenkins
  - choose Test Connection
  - choose Save
 
-# Test It Out
-Need to set up a job to be triggered by GitHub
-In Jenkins
-Select a job
-Choose "GitHub project", add URL
-In Source Code Management, choose "git", add URL, branches to build "*/*"
-Choose "Build when a change is pushed to GitHub"
-Add post-build action "set GitHub commit status", use Status Result: "one of default messages and statuses"
-Make a test change at github
-Status shows in commit log
-Status shows in PR discussion
-
-
 # Matlab Integration
-TAP plugin
+We can get Matlab-based tests to work well with Jenkins.  Mathworks has several blog posts on this topic:
+ - [The Other Kind of Continuous Integration](http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle)
+ - [Test Report](http://blogs.mathworks.com/developer/2016/11/17/test-report/)
+ - [Diagnostic Records](http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/)
+ - [Passing Diagnostics](http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/)
+ - [TAP with YAML](http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/)
 
-http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/
-http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/
-http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/
-http://blogs.mathworks.com/developer/2016/11/17/test-report/
+From all this, I took away two things:
+ 1. Our Matlab test code needs to set the Matlab `exit()` status to be consistent with the test results:
+   - all tests pass -> `exit(0)`
+   - any test fails -> `exit(-1)`, or any non-zero exit code
+ 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/)
 
-http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle
+## Setting the `exit()` Status
+MatlabJobSupport includes a utility [mjsRunJobAndExit()](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/jobs/mjsRunJobAndExit.m).  This executes a Job, then exits Matlab with an appropriate exist status: 0, if the job finished normally, -1 if the job threw an exception. 
+
+## Writing TAP Results
+For an example of getting Matlab to write test results to a TAP file, see [tbAssertTestsPass()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/test/tbAssertTestsPass.m) from the ToolboxToolbox.  Since ToolboxToolbox is included with MatlabJobSupport, this function will be available to all our test jobs.
+
+`tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If all tests pass, the assertion will succeed, the test job will finish normally, and Matlab will exit with status 0.  If any test fails, the assertion will fail, the test job will throw an exception, and Matlab will exit with status -1.
+
+See [[Creating Jenkins Tests]] for more about setting up tests using `tbAssertTestsPass()` and `mjsRunJobAndExit()`.
+
+## Viewing TAP Results
+Above, we installed the Jenkins TAP plugin installed.  This will allow Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
 
 # Status Badges
 For example, in README.  Or anywhere.
@@ -173,6 +178,7 @@ Embeddabel Build Status plugin.
 Install "Embeddable Build Status" plugin
 Choose a job -> Embeddable Build Status -> copy "protected" url
 Paste url into eg GitHub README
+
 Install "Role-based Authorization Strategy" plugin
 Manage Jenkins -> Configure Global Security
 Choose "Role-Based Strategy"
