@@ -74,6 +74,7 @@ Finally, I installed some more Jenkins plugins that will come in handy.
  - choose Manage Jenkins -> Manage Plugins -> Available
  - check Embeddable Build Status Plugin
  - check TAP Plugin
+ - check Role-based Authorization Strategy
  - choose Install without Restart
 
 # GitHub Integration
