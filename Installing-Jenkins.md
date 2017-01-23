@@ -15,7 +15,7 @@ For these instructions, I will refer to an instance that I just now set up and I
  - IAM role `ecsInstanceRole`
  - 50GB "GP2" SSD root volume
  - `Name` = `Jenkins`
- - security sroups `all-ssh` and `web`
+ - security sroups 'default', `all-ssh`, and `web`
  - SSH key pair named `render-toolbox`
  - elastic IP address `50.112.42.141`
 
