@@ -5,11 +5,25 @@ See [[Creating Jenkins Tests]] for more about setting up tests for specific proj
 Work in progress.  Coming soon...
 
 # Installing Jenkins
-Need Matlab and Docker on host.
 
+## EC2 Instance
+We need a server to run Jenkins.  In order for Jenkins to run MatlabJobSupport jobs, the server also needs to have Matlab and Docker installed.
+
+In the Brainard Lab AWS account, we have machine image all set up for this.  It's the AMI called `RTB Jobs 9`.  
+
+For these instructions, I will refer to an instance that I just now set up and I hope to leave running.  Here are its stats:
+ - AMI `RTB Jobs 9`
+ - instance type `m4.large`
+ - IAM role `ecsInstanceRole`
+ - 50GB "GP2" SSD root volume
+ - `Name` = `Jenkins`
+ - security sroups `all-ssh` and `web`
+ - SSH key pair named `render-toolbox`
+ - elastic IP address `50.112.42.141`
+
+## Jenkins Setup
 From Jenkins wiki: https://wiki.jenkins-ci.org/display/JENKINS/Installing+Jenkins+on+Ubuntu
 
-I'm using our AMI RTB Jobs 9
 
 I'm following these sections as written:
 "Installation"
