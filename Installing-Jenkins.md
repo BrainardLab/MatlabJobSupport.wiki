@@ -21,26 +21,52 @@ For these instructions, I will refer to an instance that I just now set up and I
  - SSH key pair named `render-toolbox`
  - elastic IP address `50.112.42.141`
 
+I can SSH to this instance with:
+```
+ssh -i render-tooblox.pem ec2-user@50.112.42.141
+```
+
 ## Jenkins Setup
-From Jenkins wiki: https://wiki.jenkins-ci.org/display/JENKINS/Installing+Jenkins+on+Ubuntu
+To set up Jenkins on this instance, I am following the [Jenkins wiki](https://wiki.jenkins-ci.org/display/JENKINS/Installing+Jenkins+on+Ubuntu).  I used the sections "Installation" and "Using Linux iptables for port 80 -> 8080", just as written.
+
+### Installation
+```
+wget -q -O - https://pkg.jenkins.io/debian/jenkins-ci.org.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt-get update
+sudo apt-get install jenkins
+```
+
+### Using Linux iptables for port 80 -> 8080
+```
+#Requests from outside
+iptables -t nat -A PREROUTING -p tcp --dport 80 -j REDIRECT --to-ports 8080
+#Requests from localhost
+iptables -t nat -I OUTPUT -p tcp -d 127.0.0.1 --dport 80 -j REDIRECT --to-ports 8080
+```
+
+### Browser Test
+Then I was able to access Jenkins at its elastic IP address.  [Here](http://50.112.42.141).
 
 
-I'm following these sections as written:
-"Installation"
-"Using Linux iptables for port 80 -> 8080"
-
-Then able to access Jenkins at server address!  In this case, http://ec2-35-164-119-122.us-west-2.compute.amazonaws.com/
-
-Found initial password with both:
+### Initial Password
+Jenkins starts with a special initial admin password.  I was able to discover this from the SSH terminal using either of these commands:
+```
+# either
 sudo cat /var/lib/jenkins/secrets/initialAdminPassword
+
+# or
 cat /var/log/jenkins/jenkins.log
+```
 
-Want to get Jenkins to run docker commands instead of straight shell commands.  So need to put jenkins user in Docker group:
+### Docker Group
+For MatlabJobSupport, we want Jenkins to be able to invoke Docker commands.  So we need to put the `jenkins` user into the `docker` group.
 
+```
 sudo gpasswd -a jenkins docker
 sudo service docker restart
 sudo service jenkins restart
-
+```
 
 
 # GitHub Integration
