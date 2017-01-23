@@ -173,19 +173,36 @@ See [[Creating Jenkins Tests]] for more about setting up tests using `tbAssertTe
 Above, we installed the Jenkins TAP plugin installed.  This will allow Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
 
 # Status Badges
-For example, in README.  Or anywhere.
-Embeddabel Build Status plugin.
+Jenkins can generate status "badges" that indicate the success or failure of tests.  These are nice things to display on other web sites.  For example, we can put them in our GitHub README files to show the build status on the repo home page.
 
-Install "Embeddable Build Status" plugin
-Choose a job -> Embeddable Build Status -> copy "protected" url
-Paste url into eg GitHub README
+Jenkins provides an image link for the status badge for each project.  It's up to Jenkins to update the image with the current build status.  Other sites just have show the image like any other.
 
-Install "Role-based Authorization Strategy" plugin
-Manage Jenkins -> Configure Global Security
-Choose "Role-Based Strategy"
-Manage Jenkins -> Manage and Assign Roles -> Manage Roles
-Global roles, create "anonymous", check "ViewStatus"
-Manage Jenkins -> Manage and Assign Roles -> Assign Roles
-Global roles, for "Anonymous", check "anonymous"
-Check GitHub README
+We already installed the Embeddable Build Status Plugin, above.
+
+## Getting a Status Badge
+To get the status badge image link for a project:
+ - choose a job from the Jenkins dashboard
+ - choose Embeddable Build Status
+ - choose any "protected" URL
+ - paste the URL into eg GitHub README
+
+## Making Badges Public
+I found that I had to do a little configuration to make status badges readable by the public.
+
+First I choose a security strategy that we can configure:
+ - choose Manage Jenkins -> Configure Global Security
+ - choose Access Control -> Authorization -> Role-Based Strategy
+ - choose Save
+
+Then I created an "anonymous" role that is allowed to view status badges:
+ - choose Manage Jenkins -> Manage and Assign Roles -> Manage Roles
+ - under Global Roles, enter in Role to add "anonymous"
+ - choose Add
+ - under Global Roles -> anonymous, check "ViewStatus"
+ - choose Save
+
+The I assigned this "anonymous" role to public aka "Anonymous" users
+ - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
+ - under Global Roles -> Anonymous, check "anonymous"
+ - choose Save
 
