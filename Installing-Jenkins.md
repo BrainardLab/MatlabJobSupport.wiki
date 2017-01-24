@@ -2,8 +2,6 @@ One good use for MatlabJobSupport will be to run automated tests and validations
 
 See [[Creating Jenkins Tests]] for more about setting up tests for specific projects.
 
-Work in progress.  Coming soon...
-
 # EC2 Instance
 We need a server to run Jenkins.  In order for Jenkins to run MatlabJobSupport jobs, the server also needs to have Matlab and Docker installed.
 
@@ -98,7 +96,7 @@ exit
 ## Put the SSH public key on GitHub
 Now that we have the key pair, we can register the public key with GitHub.
 
-I am using our "render.toolbox" GitHub account.  But there is nothing special about that account.  The same should work with any account that has access to our GitHub organizations.
+I am using our "render.toolbox" GitHub account.  But there is nothing special about that account.  The same should work with any account that has access to our GitHub organizations.  The only requirement is that the user must have write permissions for the repositories (or organizations) that we want Jenkins to test.
 
 ```
 su jenkins
