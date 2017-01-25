@@ -51,20 +51,28 @@ This will take you to a page with loads of things to configure.  Most of it you 
 The rest you can probably leave as it is.  Of course, you can customize the job however you like.  See below for more about configuring jobs from scratch.
 
 ## The Full Way
+Jenkins is a popular and complex tool, with lots of ways to configure it!  This is daunting.  We don't use most of its features.  You could spend all day clicking on things and wondering what they do.
 
-Jenkins job.
-Log in to jenkins
-New Item
-Type name
-Choose Freestyle
-OK
-Description
-Check "GitHub project"
-enter GitHub clone url
-Source Code Management:
-choose "Git"
-enter GitHub clone url
-Additional behavior: Check out to a sub-directory -- use project name for projects
+Here are the steps to configure a Jenkins job from scratch, similar to several jobs that we already have working.
+
+Log in to Jenkins, then:
+ - New Item
+   - enter a name for the new job
+   - choose "Freestyle project"
+   - choose OK
+
+This will take you to a page with loads of things to configure.  Here's what has worked for us so far:
+ - General
+   - add a Description -- a sentence about the job, like "Nightly validations for IBIOColorDetect."
+   - check GitHub project
+   - enter the Project url (the git clone url, ending with `.git`)
+ - Source Code Management
+   - choose "Git"
+   - enter the Repository URL (same as project url above)
+   - under Additional Behaviours choose Add -> Check out to a sub-directory
+   - enter the Local subdirectory for repo, like "IBIOColorDetect"
+
+
 Build Triggers: "Build when change is pushed to GitHub" or "Build preiodically"
 Build Environment: "Delete workspace before build starts"
 Build: Add build step: Execute shell
