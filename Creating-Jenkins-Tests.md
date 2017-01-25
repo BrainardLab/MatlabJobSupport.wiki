@@ -29,6 +29,26 @@ We could set up other users, too, but it would take a bit of fussing with the co
 Once you can log into Jenkins, you can create a new Job.
 
 ## The Fast Way
+The easiest way to create a new job is to find an existing job that's similar to what you want, copy it, and modify it.
+
+To make the copy, log in to Jenkins, then:
+ - New Item
+ - enter a name for the new job
+ - choose "Freestyle project"
+ - for Copy from, enter the name of an existing job
+ - choose OK
+
+This will take you to a page with loads of things to configure.  Most of it you won't need to touch.  The things to change for your new job are probably:
+ - General
+   - Description
+   - Project url for GitHub (this is the GitHub clone url, ending in `.git`)
+ - Source Code Management
+   - Repository URL (same as Project url, above)
+   - under Additional Behaviors -> Check out to a subdirectory, Local subdirectory for repo (if any)
+ - Build
+   - Execute shell Command (see Generating a Job Script, below)
+
+The rest you can probably leave as it is.  Of course, you can customize the job however you like.  See below for more about configuring jobs from scratch.
 
 ## The Full Way
 
@@ -60,6 +80,9 @@ Post-build Actions: Add post-build action: Delete workspace when build is done
 ## Manual Trigger
 ## Viewing the Console Output
 ## GitHub Trigger
+
+# Generating a Job Script
+
 
 # Matlab Integration
 [[Matlab Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#matlab-integration]]
