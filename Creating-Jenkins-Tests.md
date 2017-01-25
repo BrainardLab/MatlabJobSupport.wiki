@@ -33,10 +33,10 @@ The easiest way to create a new job is to find an existing job that's similar to
 
 To make the copy, log in to Jenkins, then:
  - New Item
- - enter a name for the new job
- - choose "Freestyle project"
- - for Copy from, enter the name of an existing job
- - choose OK
+   - enter a name for the new job
+   - choose "Freestyle project"
+   - for Copy from, enter the name of an existing job
+   - choose OK
 
 This will take you to a page with loads of things to configure.  Most of it you won't need to touch.  The things to change for your new job are probably:
  - General
