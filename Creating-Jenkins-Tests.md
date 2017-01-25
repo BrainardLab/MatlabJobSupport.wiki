@@ -10,7 +10,7 @@ This page is about how to add a new project to the Jenkins server, so that the n
 To get started, you'll need an account on our Jenkins server.  You will probably have to ask David, Nicolas, or Ben Heasly for this.
 
 ## GitHub
-You also need to make sure that Jenkins can access your repository at GitHub.  The easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  This is because we've already set up GitHub-Jenkins access for this user.
+You also need to make sure that Jenkins can access your repository at GitHub.  The easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
 
 We could set up other users, too, but it would take a bit of fussing with the configuration.  See [[GitHub Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#github-integration]]
 
