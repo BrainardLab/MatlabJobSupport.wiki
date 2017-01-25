@@ -47,6 +47,7 @@ This will take you to a page with loads of things to configure.  Most of it you 
    - under Additional Behaviors -> Check out to a subdirectory, Local subdirectory for repo (if any)
  - Build
    - Execute shell Command (see Generating a Job Script, below)
+ - choose Save
 
 The rest you can probably leave as it is.  Of course, you can customize the job however you like.  See below for more about configuring jobs from scratch.
 
@@ -87,11 +88,41 @@ This will take you to a page with loads of things to configure.  Here's what has
    - choose Add post-build action -> Publish TAP Results
      - under Publish TAP Results -> Test results, enter "**/*.tap"
    - choose Add post-build action -> Delete workspace when build is done
+ - choose Save
 
 # Testing a Job
+Once you have created you job, you can test it out and view the results.
+
 ## Manual Trigger
+The easiest way to test a job is to trigger it manually.
+
+From the Jenkins main page:
+ - from the summary table, choose the name of a job, like "IBIOColorDetect"
+ - choose Build Now
+
+This will add a new build to the Build Table below.  The job should start running in a few seconds.  Note the number of the job, like "#8". 
+
 ## Viewing the Console Output
+You view details of a completed or running job.  The richest detail is probably the console output from the job run.
+
+From the Jenkins main page:
+ - from the summary table, choose the name of a job, like "IBIOColorDetect"
+ - from the Build History table, choose a job number, like "#8"
+ - choose Console Output
+
+This will be a big execution log.  For completed jobs, you can scroll around and search.  For running, jobs, Jenkins will stream the latest output into the window so you can follow its execution. 
+
 ## GitHub Trigger
+If your job is configured to run in response to GitHub pushes, you may want to test out the Jenkins-GitHub integration.  One way to do this would be to go to GitHub and edit the README file.  
+
+If you are logged in to GitHub, you can do this right in the browser:
+ - go to your GitHub repository, like [IBIOColorDetect](https://github.com/isetbio/IBIOColorDetect)
+ - choose `README.md` in the list of files
+ - choose the "pen" icon to edit this file
+ - find a typo and fix it
+ - choose Commit changes
+
+This should trigger a Jenkins build within a few seconds.  On the Jenkins main page, you should see your new job listed in the Build Executor Status table.
 
 # Generating a Job Script
 
