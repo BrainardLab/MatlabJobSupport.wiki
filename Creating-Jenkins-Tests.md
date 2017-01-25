@@ -7,11 +7,61 @@ This page is about how to add a new project to the Jenkins server, so that the n
 # Accounts
 
 ##Jenkins
-To get started, you'll need an account on our Jenkins server.  You will probably have to ask David, Nicolas, or Ben Heasly for this.
+To get started, you'll need an account on our Jenkins server.  You will probably have to ask a Jenkins administrator to do this, like David, Nicolas, or Ben Heasly.
+
+The steps for the admin would be:
+ - Manage Jenkins -> Manage Users -> Create User
+ - fill out the form
+ - choose Create User
+ - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
+ - Under Global roles -> User/group to add, enter the user name of the new user
+ - choose Add
+ - in the Global roles table, check the "admin" box next to the name of the new user
+ - choose Save
+
 
 ## GitHub
 You also need to make sure that Jenkins can access your repository at GitHub.  The easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
 
 We could set up other users, too, but it would take a bit of fussing with the configuration.  See [[GitHub Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#github-integration]]
 
-# 
+# Creating a Jenkins Job
+Once you can log into Jenkins, you can create a new Job.
+
+## The Fast Way
+
+## The Full Way
+
+Jenkins job.
+Log in to jenkins
+New Item
+Type name
+Choose Freestyle
+OK
+Description
+Check "GitHub project"
+enter GitHub clone url
+Source Code Management:
+choose "Git"
+enter GitHub clone url
+Additional behavior: Check out to a sub-directory -- use project name for projects
+Build Triggers: "Build when change is pushed to GitHub" or "Build preiodically"
+Build Environment: "Delete workspace before build starts"
+Build: Add build step: Execute shell
+Paste in generated mjs Docker Run script
+Build: Add build step: Set build status to "pending" on GitHub commit
+Post-build Actions: Add post-build action: Publish TAP Results
+Test results "**/*.tap"
+Post-build Actions: Add post-build action: Set GitHub commit status (universal)
+Status Result: One of default messages and statuses
+Post-build Actions: Add post-build action: Delete workspace when build is done
+
+# Testing a Job
+## Manual Trigger
+## Viewing the Console Output
+## GitHub Trigger
+
+# Matlab Integration
+[[Matlab Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#matlab-integration]]
+
+## Viewing TAP Test Results
