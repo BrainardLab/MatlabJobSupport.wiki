@@ -65,24 +65,28 @@ This will take you to a page with loads of things to configure.  Here's what has
  - General
    - add a Description -- a sentence about the job, like "Nightly validations for IBIOColorDetect."
    - check GitHub project
-   - enter the Project url (the git clone url, ending with `.git`)
+     - enter the Project url (the git clone url, ending with `.git`)
  - Source Code Management
    - choose "Git"
-   - enter the Repository URL (same as project url above)
+     - enter the Repository URL (same as project url above)
    - under Additional Behaviours choose Add -> Check out to a sub-directory
-   - enter the Local subdirectory for repo, like "IBIOColorDetect"
-
-
-Build Triggers: "Build when change is pushed to GitHub" or "Build preiodically"
-Build Environment: "Delete workspace before build starts"
-Build: Add build step: Execute shell
-Paste in generated mjs Docker Run script
-Build: Add build step: Set build status to "pending" on GitHub commit
-Post-build Actions: Add post-build action: Publish TAP Results
-Test results "**/*.tap"
-Post-build Actions: Add post-build action: Set GitHub commit status (universal)
-Status Result: One of default messages and statuses
-Post-build Actions: Add post-build action: Delete workspace when build is done
+     - enter the Local subdirectory for repo, like "IBIOColorDetect"
+ - Build Triggers (choose one)
+   - check GitHub hook trigger for GITScm polling (run tests for each GitPush)
+   - check Build periodically
+     - enter a Schedule, like "@daily @midnight" (click the help button for loads of other options)
+ - Build Environment
+   - check Delete workspace before build starts
+ - Build
+   - choose Add build step -> Set build status to "pending" on GitHub commit
+   - choose Add build step -> Execute shell
+     - paste in a command (see Generating a Job Script, below)
+ - Post-build Actions
+   - choose Add post-build action -> Set GitHub commit status (universal)
+     - under What -> Status Result, choose One of default messages and statuses
+   - choose Add post-build action -> Publish TAP Results
+     - under Publish TAP Results -> Test results, enter "**/*.tap"
+   - choose Add post-build action -> Delete workspace when build is done
 
 # Testing a Job
 ## Manual Trigger
