@@ -65,10 +65,10 @@ This will take you to a page with loads of things to configure.  Here's what has
  - General
    - add a Description -- a sentence about the job, like "Nightly validations for IBIOColorDetect."
    - check GitHub project
-     - enter the Project url (the git clone url, ending with `.git`)
+     - enter the Project url (the GitHub clone url, ending with `.git`)
  - Source Code Management
    - choose "Git"
-     - enter the Repository URL (same as project url above)
+     - enter the Repository URL (same as Project url above)
    - under Additional Behaviours choose Add -> Check out to a sub-directory
      - enter the Local subdirectory for repo, like "IBIOColorDetect"
  - Build Triggers (choose one)
