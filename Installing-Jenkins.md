@@ -181,8 +181,8 @@ We already installed the Embeddable Build Status Plugin, above.
 To get the status badge image link for a project:
  - choose a job from the Jenkins dashboard
  - choose Embeddable Build Status
- - choose any "protected" URL
- - paste the URL into eg GitHub README
+ - choose any "unprotected" URL
+   - the "Markdown (with view)" "unprotected" URL is one you can paste directly into the GitHub README.md
 
 ## Making Badges Public
 I found that I had to do a little configuration to make status badges readable by the public.
