@@ -11,13 +11,13 @@ To get started, you'll need an account on our Jenkins server.  You will probably
 
 The steps for the admin would be:
  - Manage Jenkins -> Manage Users -> Create User
- - fill out the form
- - choose Create User
+   - fill out the form
+   - choose Create User
  - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
- - Under Global roles -> User/group to add, enter the user name of the new user
- - choose Add
- - in the Global roles table, check the "admin" box next to the name of the new user
- - choose Save
+   - under Global roles -> User/group to add, enter the user name of the new user
+   - choose Add
+   - in the Global roles table, check the "admin" box next to the name of the new user
+   - choose Save
 
 
 ## GitHub
