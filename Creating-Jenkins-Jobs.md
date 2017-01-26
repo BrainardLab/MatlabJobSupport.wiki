@@ -212,4 +212,4 @@ From the Jenkins main page:
  - on the left, choose Embeddable Build Status
  - choose any "unprotected" URL
 
-A good URL to choose is the one called "Markdown (with view)", "unprotected".  You can paste this syntax directly into your GitHub README
+A good URL to choose is the one called "Markdown (with view)", "unprotected".  You can paste this syntax directly into your GitHub README.
