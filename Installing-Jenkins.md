@@ -143,19 +143,7 @@ Now put the token generated above into Jenkins
  - choose Test Connection
  - choose Save
 
-# Jenkins User Accounts
-Here's how a Jenkins admin can create a new Jenkins user account.  First you have to create the User, then you have to assign a Role that tells Jenkins what the User is allowed to do:
- - Manage Jenkins -> Manage Users -> Create User
-   - fill out the form
-   - choose Create User
- - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
-   - under Global roles -> User/group to add, enter the user name of the new user
-   - choose Add
-   - in the Global roles table, check the "admin" box next to the name of the new user
-   - choose Save
-
-
-# What the Public Can See
+# Public Access
 We would like the public to be able to view things like test results and [status badges](Creating Jenkins Jobs#Status Badges).  This will help with debugging and communication.
 
 I found that I had to do a little configuration to make these things readable by the public.
@@ -180,3 +168,18 @@ The I assigned this "anonymous" role to public aka "Anonymous" User
  - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
  - under Global Roles -> Anonymous, check "anonymous"
  - choose Save
+
+# Jenkins User Accounts
+We would like registered users to be able to create jobs, trigger jobs, etc.  Here's how a Jenkins admin can create a new Jenkins user account.
+
+First create the User:
+ - Manage Jenkins -> Manage Users -> Create User
+   - fill out the form
+   - choose Create User
+
+Then assign a Role that tells Jenkins what the User is allowed to do:
+ - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
+   - under Global roles -> User/group to add, enter the user name of the new user
+   - choose Add
+   - in the Global roles table, check the "admin" box next to the name of the new user
+   - choose Save
