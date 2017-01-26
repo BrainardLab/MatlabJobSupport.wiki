@@ -144,9 +144,7 @@ Now put the token generated above into Jenkins
  - choose Save
 
 # Jenkins User Accounts
-To get started, you'll need an account on our Jenkins server.  You will probably have to ask a Jenkins administrator to do this, like David, Nicolas, or Ben Heasly.
-
-The steps for the admin would be:
+Here's how a Jenkins admin can create a new Jenkins user account.  First you have to create the User, then you have to assign a Role that tells Jenkins what the User is allowed to do:
  - Manage Jenkins -> Manage Users -> Create User
    - fill out the form
    - choose Create User
@@ -157,31 +155,28 @@ The steps for the admin would be:
    - choose Save
 
 
-## GitHub
-You also need to make sure that Jenkins can access your repository at GitHub.  The easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
+# What the Public Can See
+We would like the public to be able to view things like test results and [status badges](Creating Jenkins Jobs#Status Badges).  This will help with debugging and communication.
 
-We could set up other users, too, but it would take a bit of fussing with the configuration.  See [[GitHub Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#github-integration]]
+I found that I had to do a little configuration to make these things readable by the public.
 
-## What the Public Can See
-I found that I had to do a little configuration to make status badges readable by the public.
-
-First I choose a security strategy that we can configure:
+First I choose a security strategy that is configurable:
  - choose Manage Jenkins -> Configure Global Security
  - choose Access Control -> Authorization -> Role-Based Strategy
  - choose Save
 
-Then I created an "anonymous" role that is allowed to view status badges:
+Then I created an "anonymous" Role that is allowed to view results and badges:
  - choose Manage Jenkins -> Manage and Assign Roles -> Manage Roles
  - under Global Roles, enter in Role to add "anonymous"
  - choose Add
- - under Global Roles -> anonymous, check several permissions
+ - under Global Roles -> anonymous, check several permissions:
    - Overall: Read
    - Credentials: View
    - Job: Read, ViewStatus, Workspace
    - View: Read
  - choose Save
 
-The I assigned this "anonymous" role to public aka "Anonymous" users
+The I assigned this "anonymous" role to public aka "Anonymous" User
  - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
  - under Global Roles -> Anonymous, check "anonymous"
  - choose Save
