@@ -1,10 +1,12 @@
-We have a Jenkins test server set up for testing and validating our code.  The idea is that Jenkins can pull our code from GitHub, run tests on it, and report the results back to GitHub.  You can also view detailed results at the Jenkins server's web interface.  You can set up tests to run periodically, or in response to each GitHub push.
+We have a Jenkins test server set up for testing and validating our code.  The idea is that Jenkins can pull our code from GitHub, run tests on it, and report the results back to GitHub.  You can also view detailed results at the Jenkins server's web interface.
 
 Setting up the Jenkins server is described at [[Installing Jenkins]].  It should be up and running at this address: [50.112.42.141](http://50.112.42.141/).
 
-This page is about how to add a new project to the Jenkins server, so that the new project can be automatically tested.
+This page is about how to add a new job Jenkins server, for running tests on a new toolbox or project.
 
 # Creating a Jenkins Job
+You will need an account to log in to Jenkins.  An admin will have to do this for you, perhaps David, Nicolas, or Ben Heasly.  See [[Jenkins User Accounts | Installing Jenkins#Jenkins User Accounts]]
+
 Once you can log into Jenkins, you can create a new Job.
 
 ## The Fast Way
@@ -23,12 +25,12 @@ This will take you to a page with loads of things to configure.  Most of it you 
    - Project url for GitHub (this is the GitHub clone url, ending in `.git`)
  - Source Code Management
    - Repository URL (same as Project url, above)
-   - under Additional Behaviors -> Check out to a subdirectory, Local subdirectory for repo (if any)
+   - Local subdirectory for repo (if any)
  - Build
    - Execute shell Command (see Generating a Job Script, below)
  - choose Save
 
-The rest you can probably leave as it is.  Of course, you can customize the job however you like.  See below for more about configuring jobs from scratch.
+The rest you can probably leave alone.  Of course, you can customize the job however you like.  See below for more about configuring jobs from scratch.
 
 ## The Full Way
 Jenkins is a popular and complex tool, with lots of ways to configure it!  This is daunting.  We don't use most of its features.  You could spend all day clicking on things and wondering what they do.
@@ -104,9 +106,9 @@ If you are logged in to GitHub, you can do this right in the browser:
 This should trigger a Jenkins build within a few seconds.  On the Jenkins main page, you should see your new job listed in the Build Executor Status table.
 
 # Generating a Job Script
-Part of creating a Jenkins job is filling in the command to run for the Execute shell Build step.  In general, this could be any command that you want Jenkins to run.  For our purposes, we would like Jenkins to start up Matlab and invoke the automated tests for our toolbox or project.
+Part of creating a Jenkins job is filling in the command to run for Build -> Execute shell.  In general, this could be any command that you want Jenkins to run.  For our purposes, we would like Jenkins to start up Matlab and invoke the automated tests for our toolbox or project.
 
-Additionally, we would like Matlab to run the tests inside a Docker container.  This allows each tests run to be isolated from other tests runs.  It also allows us run tests locally using same container environment that Jenkins uses, which makes Jenkins less of a special case and should reduce spurious, Jenkins-specific test results.
+Additionally, we would like Matlab to run the tests inside a Docker container.  This allows each testing session to be isolated from previous or concurrent testing sessions.  It also allows you to run tests locally using the same Docker environment that Jenkins uses.  This should make Jenkins less of a special case and should reduce spurious test results that only seem to happen on Jenkins.
 
 It takes several steps to set up a job like this:
  - decide the test command to run and its toolbox dependencies
@@ -116,7 +118,7 @@ It takes several steps to set up a job like this:
  - run the job
  - make Matlab exit with a status code that indicates test success or failure
 
-That could be a bit much to write by hand!
+Yuck! That would be a bit much to write by hand!
 
 MatlabJobSupport can help by generating a shell script that does all of the above for you.  The idea is that you set up the tests you want to run by writing a short Matlab script.  Then MatlabJobSupport prints out a shell script that you can paste into your Jenkins job.
 
@@ -159,31 +161,44 @@ docker run --rm --net=host \
 We have a few more examples like this, for [generating Jenkins job scripts](https://github.com/BrainardLab/MatlabJobSupport/tree/master/matlab/examples/jenkinsJobs).
 
 # Matlab Integration
-We can get Matlab-based tests to work well with Jenkins.  Mathworks has several blog posts on this topic:
+Matlab and Jenkins are different animals.  But we can get Matlab-based tests to work well with Jenkins.
+
+Mathworks has several blog posts on this topic:
  - [The Other Kind of Continuous Integration](http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle)
  - [Test Report](http://blogs.mathworks.com/developer/2016/11/17/test-report/)
  - [Diagnostic Records](http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/)
  - [Passing Diagnostics](http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/)
  - [TAP with YAML](http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/)
 
-From all this, I took away two things:
- 1. Our Matlab test code needs to set the Matlab `exit()` status to be consistent with the test results:
+From all of these posts, I took away two things:
+ 1. Our Matlab tests need to set the Matlab `exit()` status to be consistent with the test results:
    - all tests pass -> `exit(0)`
    - any test fails -> `exit(-1)`, or any non-zero exit code
- 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/)
+ 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/).  Jenkins can display these nicely with a [table] for each test run (http://50.112.42.141/job/ToolboxToolbox/4/tapTestReport/) and a [summary](http://50.112.42.141/job/ToolboxToolbox/) of recent test runs.
 
 ## Setting the `exit()` Status
-MatlabJobSupport includes a utility [mjsRunJobAndExit()](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/jobs/mjsRunJobAndExit.m).  This executes a Job, then exits Matlab with an appropriate exist status: 0, if the job finished normally, -1 if the job threw an exception. 
+MatlabJobSupport includes a utility [mjsRunJobAndExit()](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/jobs/mjsRunJobAndExit.m).  This executes a Job, then exits Matlab with an appropriate exist status: 0, if the job finished normally, -1 if the job threw an exception.
+
+As above, the shell scripts generated by MatlabJobSupport invoke `mjsRunJobAndExit()`.  So that part is taken care of.
 
 ## Writing TAP Results
+Not all tests code will generate TAP results.  But if we use Matlab's [testing framework](https://www.mathworks.com/help/matlab/matlab-unit-test-framework.html), we can get Matlab to generate the TAP results for us.
+
 For an example of getting Matlab to write test results to a TAP file, see [tbAssertTestsPass()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/test/tbAssertTestsPass.m) from the ToolboxToolbox.  Since ToolboxToolbox is included with MatlabJobSupport, this function will be available to all our test jobs.
 
-`tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If all tests pass, the assertion will succeed, the test job will finish normally, and Matlab will exit with status 0.  If any test fails, the assertion will fail, the test job will throw an exception, and Matlab will exit with status -1.
-
-See [[Creating Jenkins Jobs]] for more about setting up tests using `tbAssertTestsPass()` and `mjsRunJobAndExit()`.
+In addition, `tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If all tests pass, the assertion will succeed, the test job will finish normally, and Matlab will exit with status 0.  If any test fails, the assertion will fail, the test job will throw an exception, and Matlab will exit with status -1.
 
 ## Viewing TAP Results
-Above, we installed the Jenkins TAP plugin installed.  This will allow Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
+When we [installed Jenkins](Installing-Jenkins#jenkins-plugins), we included the Jenkins TAP plugin.  This allows Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
+
+Here's how to view a summary of recent test runs.  From the Jenkins main page:
+ - from the summary table, choose the name of a job, like "ToolboxToolbox"
+ - there should be a nice line graph on the right hand side, with the title TAP Tests
+
+Here's how to view a table of results from a single test run.  From the Jenkins main page:
+ - from the summary table, choose the name of a job, like "ToolboxToolbox"
+ - from the Build History table, choose a job number, like "#"
+ - choose TAP Test Results
 
 # Status Badges
 Jenkins can generate status "badges" that indicate the success or failure of tests.  These are nice things to display on other web sites.  For example, we can put them in our GitHub README files to show the build status on the repo home page.
