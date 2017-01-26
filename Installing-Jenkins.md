@@ -143,9 +143,7 @@ Now put the token generated above into Jenkins
  - choose Test Connection
  - choose Save
 
-# User Accounts
-
-##Jenkins
+# Jenkins User Accounts
 To get started, you'll need an account on our Jenkins server.  You will probably have to ask a Jenkins administrator to do this, like David, Nicolas, or Ben Heasly.
 
 The steps for the admin would be:
@@ -164,48 +162,7 @@ You also need to make sure that Jenkins can access your repository at GitHub.  T
 
 We could set up other users, too, but it would take a bit of fussing with the configuration.  See [[GitHub Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#github-integration]]
 
-# Matlab Integration
-We can get Matlab-based tests to work well with Jenkins.  Mathworks has several blog posts on this topic:
- - [The Other Kind of Continuous Integration](http://blogs.mathworks.com/developer/2015/01/20/the-other-kind-of-continuous-integration/?s_tid=srchtitle)
- - [Test Report](http://blogs.mathworks.com/developer/2016/11/17/test-report/)
- - [Diagnostic Records](http://blogs.mathworks.com/developer/2016/10/31/diagnostic-records/)
- - [Passing Diagnostics](http://blogs.mathworks.com/developer/2016/10/24/passing-diagnostics/)
- - [TAP with YAML](http://blogs.mathworks.com/developer/2016/09/29/tap-with-yaml/)
-
-From all this, I took away two things:
- 1. Our Matlab test code needs to set the Matlab `exit()` status to be consistent with the test results:
-   - all tests pass -> `exit(0)`
-   - any test fails -> `exit(-1)`, or any non-zero exit code
- 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/)
-
-## Setting the `exit()` Status
-MatlabJobSupport includes a utility [mjsRunJobAndExit()](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/jobs/mjsRunJobAndExit.m).  This executes a Job, then exits Matlab with an appropriate exist status: 0, if the job finished normally, -1 if the job threw an exception. 
-
-## Writing TAP Results
-For an example of getting Matlab to write test results to a TAP file, see [tbAssertTestsPass()](https://github.com/ToolboxHub/ToolboxToolbox/blob/master/test/tbAssertTestsPass.m) from the ToolboxToolbox.  Since ToolboxToolbox is included with MatlabJobSupport, this function will be available to all our test jobs.
-
-`tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If all tests pass, the assertion will succeed, the test job will finish normally, and Matlab will exit with status 0.  If any test fails, the assertion will fail, the test job will throw an exception, and Matlab will exit with status -1.
-
-See [[Creating Jenkins Jobs]] for more about setting up tests using `tbAssertTestsPass()` and `mjsRunJobAndExit()`.
-
-## Viewing TAP Results
-Above, we installed the Jenkins TAP plugin installed.  This will allow Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
-
-# Status Badges
-Jenkins can generate status "badges" that indicate the success or failure of tests.  These are nice things to display on other web sites.  For example, we can put them in our GitHub README files to show the build status on the repo home page.
-
-Jenkins provides an image link for the status badge for each project.  It's up to Jenkins to update the image with the current build status.  Other sites just have show the image like any other.
-
-We already installed the Embeddable Build Status Plugin, above.
-
-## Getting a Status Badge
-To get the status badge image link for a project:
- - choose a job from the Jenkins dashboard
- - choose Embeddable Build Status
- - choose any "unprotected" URL
-   - the "Markdown (with view)" "unprotected" URL is one you can paste directly into the GitHub README.md
-
-## Making Badges Public
+## What the Public Can See
 I found that I had to do a little configuration to make status badges readable by the public.
 
 First I choose a security strategy that we can configure:
@@ -228,4 +185,3 @@ The I assigned this "anonymous" role to public aka "Anonymous" users
  - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
  - under Global Roles -> Anonymous, check "anonymous"
  - choose Save
-
