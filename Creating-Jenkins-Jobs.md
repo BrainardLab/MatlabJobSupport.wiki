@@ -78,7 +78,7 @@ Once you have created you job, you can test it out and view the results.
 The easiest way to test a job is to trigger it manually.
 
 From the Jenkins main page:
- - from the summary table, choose the name of a job, like "IBIOColorDetect"
+ - choose the name of a job, like "IBIOColorDetect"
  - choose Build Now
 
 This will add a new build to the Build Table below.  The job should start running in a few seconds.  Note the number of the job, like "#8". 
@@ -87,7 +87,7 @@ This will add a new build to the Build Table below.  The job should start runnin
 You view details of a completed or running job.  The richest detail is probably the console output from the job run.
 
 From the Jenkins main page:
- - from the summary table, choose the name of a job, like "IBIOColorDetect"
+ - choose the name of a job, like "IBIOColorDetect"
  - from the Build History table, choose a job number, like "#8"
  - choose Console Output
 
@@ -192,25 +192,24 @@ In addition, `tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If
 When we [installed Jenkins](Installing-Jenkins#jenkins-plugins), we included the Jenkins TAP plugin.  This allows Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
 
 Here's how to view a summary of recent test runs.  From the Jenkins main page:
- - from the summary table, choose the name of a job, like "ToolboxToolbox"
+ - choose the name of a job, like "ToolboxToolbox"
  - there should be a nice line graph on the right hand side, with the title TAP Tests
 
 Here's how to view a table of results from a single test run.  From the Jenkins main page:
- - from the summary table, choose the name of a job, like "ToolboxToolbox"
+ - choose the name of a job, like "ToolboxToolbox"
  - from the Build History table, choose a job number, like "#"
  - choose TAP Test Results
 
 # Status Badges
 Jenkins can generate status "badges" that indicate the success or failure of tests.  These are nice things to display on other web sites.  For example, we can put them in our GitHub README files to show the build status on the repo home page.
 
-Jenkins provides an image link for the status badge for each project.  It's up to Jenkins to update the image with the current build status.  Other sites just have show the image like any other.
+Jenkins provides an image link for the status badge of each project.  It's up to Jenkins to update the image with the current build status.  Other sites just display the image like any other.
 
-We already installed the Embeddable Build Status Plugin, above.
+We included the Embeddable Build Status Plugin when we [installed Jenkins](Installing-Jenkins#jenkins-plugins).  So all you have to do is log in and copy the link for your project.
 
-## Getting a Status Badge
-To get the status badge image link for a project:
- - choose a job from the Jenkins dashboard
- - choose Embeddable Build Status
+From the Jenkins main page:
+ - choose the name of a job, like "ToolboxToolbox"
+ - on the left, choose Embeddable Build Status
  - choose any "unprotected" URL
-   - the "Markdown (with view)" "unprotected" URL is one you can paste directly into the GitHub README.md
 
+A good URL to choose is the one called "Markdown (with view)", "unprotected".  You can paste this syntax directly into your GitHub README
