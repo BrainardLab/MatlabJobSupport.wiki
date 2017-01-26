@@ -4,27 +4,6 @@ Setting up the Jenkins server is described at [[Installing Jenkins]].  It should
 
 This page is about how to add a new project to the Jenkins server, so that the new project can be automatically tested.
 
-# Accounts
-
-##Jenkins
-To get started, you'll need an account on our Jenkins server.  You will probably have to ask a Jenkins administrator to do this, like David, Nicolas, or Ben Heasly.
-
-The steps for the admin would be:
- - Manage Jenkins -> Manage Users -> Create User
-   - fill out the form
-   - choose Create User
- - Manage Jenkins -> Manage and Assign Roles -> Assign Roles
-   - under Global roles -> User/group to add, enter the user name of the new user
-   - choose Add
-   - in the Global roles table, check the "admin" box next to the name of the new user
-   - choose Save
-
-
-## GitHub
-You also need to make sure that Jenkins can access your repository at GitHub.  The easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
-
-We could set up other users, too, but it would take a bit of fussing with the configuration.  See [[GitHub Integration | https://github.com/BrainardLab/MatlabJobSupport/wiki/Installing-Jenkins#github-integration]]
-
 # Creating a Jenkins Job
 Once you can log into Jenkins, you can create a new Job.
 
