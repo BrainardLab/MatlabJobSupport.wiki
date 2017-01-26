@@ -196,7 +196,11 @@ Then I created an "anonymous" role that is allowed to view status badges:
  - choose Manage Jenkins -> Manage and Assign Roles -> Manage Roles
  - under Global Roles, enter in Role to add "anonymous"
  - choose Add
- - under Global Roles -> anonymous, check "ViewStatus"
+ - under Global Roles -> anonymous, check several permissions
+   - Overall: Read
+   - Credentials: View
+   - Job: Read, ViewStatus, Workspace
+   - View: Read
  - choose Save
 
 The I assigned this "anonymous" role to public aka "Anonymous" users
