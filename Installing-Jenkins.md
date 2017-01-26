@@ -183,3 +183,28 @@ Then assign a Role that tells Jenkins what the User is allowed to do:
    - choose Add
    - in the Global roles table, check the "admin" box next to the name of the new user
    - choose Save
+
+# Jenkins Emails
+Jenkins can send us emails.
+
+## Google SMTP Setup
+For this to work, we need an email service, like the free Google [G Suite SMTP](https://support.google.com/a/answer/176600?hl=en).
+
+To go along with the G Suite SMPT, I created an [App Password](https://support.google.com/accounts/answer/185833?hl=en) for my google account.  This allows Jenkins to authenticate with Google using my Google account, but without knowing my actual password. 
+
+This Google stuff should work with any Google account.  There's nothing special about my account.
+
+## Jenkins Setup
+We have to fill in a bunch of Jenkins config to point at the G Suite SMTP.  Most of this information comes from the Google G Suite SMPT and App Password pages linked above.
+
+Here's what I did, which seems to be working:
+ - Manage Jenkins -> Configure System
+ - under Extended E-mail Notification:
+   - for SMTP server enter "smtp.gmail.com"
+   - choose Advanced
+   - check Use SMTP Authentication
+   - for User Name enter your google account email
+   - for Password enter your App Password from above
+   - check Use SSL
+   - for SMTP port enter 465
+   - choose Save
