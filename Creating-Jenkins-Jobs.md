@@ -5,9 +5,13 @@ Setting up the Jenkins server is described at [[Installing Jenkins]].  It should
 This page is about how to add a new job Jenkins server, for running tests on a new toolbox or project.
 
 # Creating a Jenkins Job
-You will need an account to log in to Jenkins.  An admin will have to do this for you, perhaps David, Nicolas, or Ben Heasly.  See [[Jenkins User Accounts | Installing Jenkins#Jenkins User Accounts]]
 
-Once you can log into Jenkins, you can create a new Job.
+## Prerequisites
+You will need a Jenkins account.  An admin will have to make one for you, perhaps David, Nicolas, or Ben Heasly.  See [[Jenkins User Accounts | Installing Jenkins#Jenkins User Accounts]]
+
+You also need to make sure that Jenkins can access your repository at GitHub.  For the Brainard Lab, the easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
+
+We could set up other GitHub users, too.  It would take a bit of fussing with the configuration.  See [GitHub Integration](Installing Jenkins#GitHub Integration)
 
 ## The Fast Way
 The easiest way to create a new job is to find an existing job that's similar to what you want, copy it, and modify it.
