@@ -1,6 +1,6 @@
 One good use for MatlabJobSupport will be to run automated tests and validations on a remote Jenkins server.  This page is about how to install Jenkins and integrate with GitHub and Matlab.
 
-See [[Creating Jenkins Tests]] for more about setting up tests for specific projects.
+See [[Creating Jenkins Jobs]] for more about setting up tests for specific projects.
 
 # EC2 Instance
 We need a server to run Jenkins.  In order for Jenkins to run MatlabJobSupport jobs, the server also needs to have Matlab and Docker installed.
@@ -165,7 +165,7 @@ For an example of getting Matlab to write test results to a TAP file, see [tbAss
 
 `tbAssertTestsPass()` will work well with `mjsRunJobAndExit()`.  If all tests pass, the assertion will succeed, the test job will finish normally, and Matlab will exit with status 0.  If any test fails, the assertion will fail, the test job will throw an exception, and Matlab will exit with status -1.
 
-See [[Creating Jenkins Tests]] for more about setting up tests using `tbAssertTestsPass()` and `mjsRunJobAndExit()`.
+See [[Creating Jenkins Jobs]] for more about setting up tests using `tbAssertTestsPass()` and `mjsRunJobAndExit()`.
 
 ## Viewing TAP Results
 Above, we installed the Jenkins TAP plugin installed.  This will allow Jenkins to read the TAP test results produced by Matlab and display them nicely to us in the browser.
