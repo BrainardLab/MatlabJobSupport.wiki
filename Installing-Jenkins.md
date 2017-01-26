@@ -185,7 +185,7 @@ Then assign a Role that tells Jenkins what the User is allowed to do:
    - choose Save
 
 # Jenkins Emails
-Jenkins can send us emails.
+Jenkins can send us emails!
 
 ## Google SMTP Setup
 For this to work, we need an email service, like the free Google [G Suite SMTP](https://support.google.com/a/answer/176600?hl=en).
