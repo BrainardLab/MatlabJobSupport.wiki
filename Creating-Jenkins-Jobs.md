@@ -178,7 +178,7 @@ From all of these posts, I took away two things:
  1. Our Matlab tests need to set the Matlab `exit()` status to be consistent with the test results:
    - all tests pass -> `exit(0)`
    - any test fails -> `exit(-1)`, or any non-zero exit code
- 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/).  Jenkins can display these nicely with a [table] for each test run (http://50.112.42.141/job/ToolboxToolbox/4/tapTestReport/) and a [summary](http://50.112.42.141/job/ToolboxToolbox/) of recent test runs.
+ 1. We can get detailed test results by asking Matlab to write a file that follows the Test Anything Protocol, aka [TAP](https://testanything.org/).  Jenkins can display these nicely with a [table](http://50.112.42.141/job/ToolboxToolbox/4/tapTestReport/) for each test run and a [summary](http://50.112.42.141/job/ToolboxToolbox/) of recent test runs.
 
 ## Setting the `exit()` Status
 MatlabJobSupport includes a utility [mjsRunJobAndExit()](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/jobs/mjsRunJobAndExit.m).  This executes a Job, then exits Matlab with an appropriate exist status: 0, if the job finished normally, -1 if the job threw an exception.
