@@ -125,18 +125,21 @@ If you are logged in to GitHub, you can do this right in the browser:
 This should trigger a Jenkins build within a few seconds.  On the Jenkins main page, you should see your new job listed in the Build Executor Status table.
 
 # Generating a Job Script
-Part of creating a Jenkins job is filling in the command to run for the Execute shell Build step.  In general, this could be any command that you want Jenkins to run.
+Part of creating a Jenkins job is filling in the command to run for the Execute shell Build step.  In general, this could be any command that you want Jenkins to run.  For our purposes, we would like Jenkins to start up Matlab and invoke the automated tests for our toolbox or project.
 
-For our purposes, we would like Jenkins to start up Matlab inside a Docker container, and to invoke the automated tests for our toolbox or project.  Running the tests in Docker is good because it isolates each test run from the others  Docker also allows us run tests locally using same container environment that Jenkins uses.  This means that what we test can the same as what we'd use day to day, or during a big production run.
+Additionally, we would like Matlab to run the tests inside a Docker container.  This allows each tests run to be isolated from other tests runs.  It also allows us run tests locally using same container environment that Jenkins uses, which makes Jenkins less of a special case and should reduce spurious, Jenkins-specific test results.
 
 It takes several steps to set up a job like this:
- - decide the test command to run and the toolbox dependencies that need to be deployed
- - locate Matlab and make it available inside the Docker container
- - do other Docker container setup, like locating Java if needed
- - make the version of code that Jenkins is trying to tests available inside the Docker container
- - run the job and make Matlab exit with a status code that indicates success or failure
+ - decide the test command to run and its toolbox dependencies
+ - locate Matlab on the host and make it available inside the Docker container
+ - do other Docker container setup as needed, like locating Java
+ - make the version of code that Jenkins is testing available inside the Docker container
+ - run the job
+ - make Matlab exit with a status code that indicates test success or failure
 
-That could be a bit much to write by hand!  MatlabJobSupport can help by generating a shell script that does all of the above.  The idea is that you set up the tests you want to run, then let MatlabJobSupport print out a shell script that you can paste into your Jenkins job.
+That could be a bit much to write by hand!
+
+MatlabJobSupport can help by generating a shell script that does all of the above for you.  The idea is that you set up the tests you want to run by writing a short Matlab script.  Then MatlabJobSupport prints out a shell script that you can paste into your Jenkins job.
 
 An good example is the script [mjsExampleIsetbioValidations.m](https://github.com/BrainardLab/MatlabJobSupport/blob/master/matlab/examples/jenkinsJobs/mjsExampleIsetbioValidations.m).  This generates a Jenkins command that looks like this:
 ```
