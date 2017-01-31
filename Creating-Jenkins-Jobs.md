@@ -217,3 +217,25 @@ From the Jenkins main page:
  - choose any "unprotected" URL
 
 A good URL to choose is the one called "Markdown (with view)", "unprotected".  You can paste this syntax directly into your GitHub README.
+
+# Emails
+Jenkins can send emails about jobs.  We enabled this when we [installed Jenkins](Installing-Jenkins#jenkins-emails).
+
+You also need to set up the email config for each job (if you want to get emails).  As always, there are many things to configure and get confused by.  The following should work if you want to send emails to a fixed list of recipients, whenever a job fails.
+
+From the Jenkins main page:
+ - choose the name of a job, like "ToolboxToolbox"
+ - on the left, choose Configure
+
+This will take you to a page with loads of things to configure.  Here's what has worked for us so far:
+ - Post-build Actions
+   - choose Add post-build action -> Editable Email Notification
+     - under Project Recipient List, enter one or more email addresses (separated by commas)
+     - under Default Content, enter a message.  Include the variable `$DEFAULT_CONTENT` in the message to include useful info about the job.
+     - choose Advanced Settings...
+     - under Triggers -> Add Trigger, choose Failure -Any
+       - under Send to -> Add, choose Recipient List
+  - choose Save
+
+The next time the job fails, Jenkins should send an email to the email addresses that you entered into the Recipient List.
+
