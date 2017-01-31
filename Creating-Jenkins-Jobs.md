@@ -233,9 +233,9 @@ This will take you to a page with loads of things to configure.  Here's what has
      - under Project Recipient List, enter one or more email addresses (separated by commas)
      - under Default Content, enter a message.  Include the variable `$DEFAULT_CONTENT` in the message to include useful info about the job.
      - choose Advanced Settings...
-     - under Triggers -> Add Trigger, choose Failure -Any
+     - under Triggers -> Add Trigger, choose Failure - Any
        - under Send to -> Add, choose Recipient List
   - choose Save
 
-The next time the job fails, Jenkins should send an email to the email addresses that you entered into the Recipient List.
+Each time the job fails, Jenkins should send an email to each of the addresses that you entered into the Recipient List.
 
