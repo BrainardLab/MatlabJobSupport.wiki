@@ -194,7 +194,7 @@ To go along with the G Suite SMPT, I created an [App Password](https://support.g
 
 This Google stuff should work with any Google account.  There's nothing special about my account.
 
-## Jenkins Setup
+## Jenkins SMTP Setup
 We have to fill in a bunch of Jenkins config to point at the G Suite SMTP.  Most of this information comes from the Google G Suite SMPT and App Password pages linked above.
 
 Here's what I did, which seems to be working:
@@ -208,6 +208,14 @@ Here's what I did, which seems to be working:
    - check Use SSL
    - for SMTP port enter 465
    - choose Save
+
+## Jenkins Git Setup
+Jenkins can also ready the Git commit logs to find the emails of people who contributed to our projects.  This allows Jenkins to email all contributors, even ones who don't have accounts on the Jenkins server.  It's cool.
+
+To enable this:
+ - Manage Jenkins -> Configure System
+ - under Git plugin, check Create new accounts base on author/committer's email
+ - choose Save
 
 # Jenkins Updates
 Sometimes Jenkins will show a big red notification asking you to update to a newer version.  This turned out to be pretty easy to do, following advice on the Jenkins Wiki about [Debian Package Upgrade](https://wiki.jenkins-ci.org/display/JENKINS/Automated+Upgrade)
