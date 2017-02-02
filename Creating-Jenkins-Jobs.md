@@ -219,9 +219,9 @@ From the Jenkins main page:
 A good URL to choose is the one called "Markdown (with view)", "unprotected".  You can paste this syntax directly into your GitHub README.
 
 # Emails
-Jenkins can send emails about jobs.  We enabled this when we [installed Jenkins](Installing-Jenkins#jenkins-emails).
+Jenkins can send emails about jobs.  We enabled this when we [installed Jenkins](Installing-Jenkins#jenkins-emails).  You also need to set up the email config for each job.  As always, there are many things to configure and get confused by.
 
-You also need to set up the email config for each job (if you want to get emails).  As always, there are many things to configure and get confused by.  The following should work if you want to send emails to a fixed list of recipients, whenever a job fails.
+The following config should work if you want to send emails whenever a job fails, to a fixed list of recipients or the developers listed in the git logs.
 
 From the Jenkins main page:
  - choose the name of a job, like "ToolboxToolbox"
@@ -230,11 +230,13 @@ From the Jenkins main page:
 This will take you to a page with loads of things to configure.  Here's what has worked for us so far:
  - Post-build Actions
    - choose Add post-build action -> Editable Email Notification
-     - under Project Recipient List, enter one or more email addresses (separated by commas)
+     - under Project Recipient List, enter zero or more email addresses (separated by commas), or just leave `$DEFAULT_RECIPIENTS` as it is.
      - under Default Content, enter a message.  Include the variable `$DEFAULT_CONTENT` in the message to include useful info about the job.
      - choose Advanced Settings...
      - under Triggers -> Add Trigger, choose Failure - Any
-       - under Send to -> Add, choose Recipient List
+       - under Send to -> Add, choose Recipient List (will be the list you typed above)
+     - under Triggers -> Add Trigger, choose Failure - Any
+       - under Send to -> Add, choose Developers (will be detected from git logs)
   - choose Save
 
 Each time the job fails, Jenkins should send an email to each of the addresses that you entered into the Recipient List.
