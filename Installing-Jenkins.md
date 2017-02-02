@@ -208,3 +208,19 @@ Here's what I did, which seems to be working:
    - check Use SSL
    - for SMTP port enter 465
    - choose Save
+
+# Jenkins Updates
+Sometimes Jenkins will show a big red notification asking you to update to a newer version.  This turned out to be pretty easy to do, following advice on the Jenkins Wiki about [Debian Package Upgrade](https://wiki.jenkins-ci.org/display/JENKINS/Automated+Upgrade)
+
+SSH to the Jenkins server like this (or similar):
+```
+ssh -i render-tooblox.pem ubuntu@50.112.42.141
+```
+
+Then just update the `jenkins` package and install:
+```
+sudo apt-get update
+sudo apt-get install jenkins
+```
+
+This "just worked".  Nice.
