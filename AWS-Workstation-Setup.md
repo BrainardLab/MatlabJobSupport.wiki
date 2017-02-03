@@ -6,7 +6,7 @@ The main tool for connecting your workstation to AWS is the [AWS Command Line In
 sudo pip install awscli
 ```
 
-OS X comes with Python, but on my El Capitan install pip was missing.  So I used [Homebrew](http://brew.sh/) to install a regular version of Python that comes with pip:
+On macOS / OS X, you might have python byt not pip.  In that case you could use [Homebrew](http://brew.sh/) to install a regular version of Python that comes with pip:
 ```
 brew install python
 ```
