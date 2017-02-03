@@ -45,8 +45,8 @@ A nice way to do this is to mount an S3 bucket to your local file system and acc
 
 When it works, the S3 bucket will look like it's part of the local file system.  You'll be able to browse the files and open them in the Finder, Matlab, etc.  The data will only be transferred when you actually open a file, so it's OK if you can't fit the whole bucket on your local drive.
 
-## Mac
-Here are instructions for working setting up yas3fs on macOS / OS X.
+## macOX / OS X
+Here are instructions for setting up yas3fs on macOS / OS X.
  
 ### Install osxfuse
 You need to have [osxfuse](https://osxfuse.github.io/) installed.  This allows you to mount things on the local file system, without getting involved with the kernel.
@@ -73,3 +73,6 @@ When done, you can unmount the bucket:
 umount  ~/Desktop/render-toolbox-test
 rmdir ~/Desktop/render-toolbox-test
 ```
+
+## Linux
+Here are instructions for setting up yas3fs on Linux.  This example used Linux Mint.
