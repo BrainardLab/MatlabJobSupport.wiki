@@ -59,7 +59,7 @@ Now you can install "Yet Another S3 File System", aka [yas3fs](https://github.co
 sudo pip install yas3fs
 ```
 
-### Mount an S3 Bucket
+### Mount a Bucket
 Finally, you should be able to mount an S3 bucket.  You need the name of the bucket, for example `render-toolbox-test`.  You also need to pick a local folder where the bucket will show up, for example `~/Desktop/render-toolbox-test`.  You can change either value as needed.
 ```
 yas3fs s3://render-toolbox-test ~/Desktop/render-toolbox-test --mkdir
@@ -67,7 +67,7 @@ yas3fs s3://render-toolbox-test ~/Desktop/render-toolbox-test --mkdir
 
 You should see the volume in the Finder, and you should be able to browse and open files.  Browsing might be a little slow and you might have to wait several seconds for all of the files in a folder to appear.  This is expected because S3 is not really a file system and not optimized for browsing folders.
 
-### Unmount an S3 Bucket
+### Unmount a Bucket
 When done, you can unmount the bucket:
 ```
 umount  ~/Desktop/render-toolbox-test
@@ -75,4 +75,60 @@ rmdir ~/Desktop/render-toolbox-test
 ```
 
 ## Linux
-Here are instructions for setting up yas3fs on Linux.  This example used Linux Mint.
+Here are instructions for setting up yas3fs on Linux.  This example used Linux Mint.  Other Ubuntus should work the same.  Other Linuxes should be pretty similar.
+
+### Install yas3fs
+To install yas3fs and configure it:
+```
+sudo apt-get -y install fuse python-pip 
+sudo pip install yas3fs
+sudo sed -i'' 's/^# *user_allow_other/user_allow_other/' /etc/fuse.conf
+sudo chmod a+r /etc/fuse.conf
+```
+
+### Mount a Bucket
+To mount a bucket:
+```
+export AWS_ACCESS_KEY_ID=(same as above)
+export AWS_SECRET_ACCESS_KEY=(same as above)
+
+mkdir ~/Desktop/render-toolbox-working
+yas3fs s3://render-toolbox-working /home/ben/Desktop/render-toolbox-working --recheck-s3
+```
+I'm not sure why I had to explicitly export my AWS credentials, but this got it working.  Likewise, I'm not sure why we need the `--recheck-s3` flag, but this made it go.
+
+### Unmount a Bucket
+To unmount that bucket:
+```
+fusermount -u ~/Desktop/render-toolbox-working
+```
+
+## AWS Instance
+We can also mount S3 buckets from EC2 instances.  This is nice for big jobs because the data transfers between S3 and EC2 are cheaper and faster than between S3 and your local workstation.
+
+Setting up yas3fs on an EC2 instance is similar to the Linux instructions above.  The main difference is that the instance uses an [IAM role for EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html), instead of a human user account.
+
+### IAM Role
+You must assign the IAM role when you start the instance.  You can do this through the EC2 web interface, or through MatlabJobSupport.  We have an example of this in our [simple calculation example](matlab/examples/simpleCalculation/mjsExampleSimpleCalculationAwsCli.m).  Look for the `iamProfile` parameter.
+
+For the Brainard Lab, you can generally use the default role, called `ecsInstanceRole`.  This role has the necessary permissions, including `AmazonS3FullAccess`.
+
+### Install yas3fs
+```
+sudo apt-get update
+sudo apt-get -y install fuse python-pip 
+sudo pip install yas3fs
+sudo sed -i'' 's/^# *user_allow_other/user_allow_other/' /etc/fuse.conf
+sudo chmod a+r /etc/fuse.conf
+```
+
+### Mount a Bucket
+```
+mkdir ~/render-toolbox-working
+yas3fs s3://render-toolbox-working ~/render-toolbox-working
+```
+
+### Unmount a Bucket
+```
+fusermount -u ~/render-toolbox-working
+```
