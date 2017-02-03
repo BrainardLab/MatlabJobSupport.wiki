@@ -1,6 +1,6 @@
 Here are some instructions for how to set up a workstation for working with AWS.  This will allow you to do things like create and connect to AWS EC2 instances, and access files stored on AWS S3.
 
-# Install Python and AWS Command Line Interface
+# Install Python and AWS CLI
 The main tool for connecting your workstation to AWS is the [AWS Command Line Interface](http://docs.aws.amazon.com/cli/latest/userguide/installing.html#install-with-pip).  If you have [pip](https://en.wikipedia.org/wiki/Pip_(package_manager)) installed, then it should be easy:
 ```
 sudo pip install awscli
@@ -75,7 +75,7 @@ rmdir ~/Desktop/render-toolbox-test
 ```
 
 ## Linux
-Here are instructions for setting up yas3fs on Linux.  This example used Linux Mint.  Other Ubuntus should work the same.  Other Linuxes should be pretty similar.
+Here are instructions for setting up yas3fs on Linux.  This example worked on Linux Mint.  Other Ubuntus should work the same way.  Other Linuxes should be pretty similar.
 
 ### Install yas3fs
 To install yas3fs and configure it:
@@ -106,12 +106,12 @@ fusermount -u ~/Desktop/render-toolbox-working
 ## AWS Instance
 We can also mount S3 buckets from EC2 instances.  This is nice for big jobs because the data transfers between S3 and EC2 are cheaper and faster than between S3 and your local workstation.
 
-Setting up yas3fs on an EC2 instance is similar to the Linux instructions above.  The main difference is that the instance uses an [IAM role for EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html), instead of a human user account.
+Setup on EC2 instance goes a lot like the Linux setup above.  The main difference is that the instance uses an [IAM role for EC2](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/iam-roles-for-amazon-ec2.html) to gain AWS permissions, instead of a human user account with ID and access key.
 
 ### IAM Role
 You must assign the IAM role when you start the instance.  You can do this through the EC2 web interface, or through MatlabJobSupport.  We have an example of this in our [simple calculation example](matlab/examples/simpleCalculation/mjsExampleSimpleCalculationAwsCli.m).  Look for the `iamProfile` parameter.
 
-For the Brainard Lab, you can generally use the default role, called `ecsInstanceRole`.  This role has the necessary permissions, including `AmazonS3FullAccess`.
+For the Brainard Lab, you can generally use the default role, called `ecsInstanceRole`.  This role has the necessary permissions including `AmazonS3FullAccess`.
 
 ### Install yas3fs
 ```
