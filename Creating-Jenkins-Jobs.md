@@ -9,7 +9,7 @@ This page is about how to add a new job Jenkins server, for running tests on a n
 ## Prerequisites
 You will need a Jenkins account.  An admin will have to make one for you, perhaps David, Nicolas, or Ben Heasly.  See [[Jenkins User Accounts | Installing Jenkins#Jenkins User Accounts]]
 
-You also need to make sure that Jenkins can access your repository at GitHub.  For the Brainard Lab, the easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
+You also need to make sure that Jenkins can access your repository at GitHub.  For the Brainard Lab, the easiest way to do this is to make sure that the GitHub user named `render-toolbox` is an Owner in your GitHub organization or Admin in the GitHub repository.  `render-toolbox`  is a "robot" user that we use just for this purpose, so we have already set up the GitHub-Jenkins communication for it.
 
 We could set up other GitHub users, too.  It would take a bit of fussing with the configuration.  See [GitHub Integration](Installing Jenkins#GitHub Integration)
 
