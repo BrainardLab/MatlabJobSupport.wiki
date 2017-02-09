@@ -29,7 +29,7 @@ This will take you to a page with loads of things to configure.  Most of it you 
    - Project url for GitHub (this is the GitHub clone url, ending in `.git`)
  - Source Code Management
    - Repository URL (same as Project url, above)
-   - Additional Behaviours -> Local subdirectory for repo (if any)
+   - Additional Behaviours -> Name of local subdirectory where you want repo to go
  - Build
    - Execute shell Command (see Generating a Job Script, below)
  - choose Save
