@@ -221,7 +221,7 @@ A good URL to choose is the one called "Markdown (with view)", "unprotected".  Y
 # Emails
 Jenkins can send emails about jobs.  We enabled this when we [installed Jenkins](Installing-Jenkins#jenkins-emails).  You also need to set up the email config for each job.  As always, there are many things to configure and get confused by.
 
-The following config should work if you want to send emails whenever a job fails, to a fixed list of recipients or the developers listed in the git logs.
+The following config should work if you want to send emails whenever a job fails, to a fixed list of recipients and/or to the developers listed in the git logs.
 
 From the Jenkins main page:
  - choose the name of a job, like "ToolboxToolbox"
@@ -239,5 +239,5 @@ This will take you to a page with loads of things to configure.  Here's what has
        - under Send to -> Add, choose Developers (will be detected from git logs)
   - choose Save
 
-Each time the job fails, Jenkins should send an email to each of the addresses that you entered into the Recipient List.
+Each time the job fails, Jenkins should send an email to each of the addresses that you entered into the Recipient List and/or the developers found in the Git logs.
 
