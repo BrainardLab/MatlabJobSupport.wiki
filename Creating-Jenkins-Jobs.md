@@ -230,7 +230,7 @@ From the Jenkins main page:
 This will take you to a page with loads of things to configure.  Here's what has worked for us so far:
  - Post-build Actions
    - choose Add post-build action -> Editable Email Notification
-     - under Project Recipient List, enter zero or more email addresses (separated by commas), or just leave `$DEFAULT_RECIPIENTS` as it is.
+     - under Project Recipient List, you can enter a list of email addresses separated by commas.  This will work if you want to sent emails to a fixed list of recipients.  Otherwise, just leave `$DEFAULT_RECIPIENTS` as it is.
      - under Default Content, enter a message.  Include the variable `$DEFAULT_CONTENT` in the message to include useful info about the job.
      - choose Advanced Settings...
      - under Triggers -> Add Trigger, choose Failure - Any
