@@ -13,6 +13,11 @@ brew install python
 
 Then the pip command worked as above.
 
+While you are here and thinking about brew, you also need to install jq:
+```
+brew install jq
+```
+
 # Configure AWS Command Line Interface
 You also need to configure the AWS Command Line Interface to work with our AWS account:
 ```
