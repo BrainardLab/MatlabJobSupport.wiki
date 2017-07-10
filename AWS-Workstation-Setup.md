@@ -28,7 +28,7 @@ It will prompt you for some information:
 ```
 AWS Access Key ID: ??? 
 AWS Secret Access Key: ??? 
-Default region name: us-east-1 
+Default region name: us-west-2
 Default output format: json
 ```
 
