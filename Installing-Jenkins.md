@@ -187,26 +187,58 @@ Then assign a Role that tells Jenkins what the User is allowed to do:
 # Jenkins Emails
 Jenkins can send us emails!
 
-## Google SMTP Setup
-For this to work, we need an email service, like the free Google [G Suite SMTP](https://support.google.com/a/answer/176600?hl=en).
+## Sendmail SMTP Setup
+For this to work, we need an email service.  brainard-jenkins uses the sendmail package to provide a localhost, send-only email server.
 
-To go along with the G Suite SMPT, I created an [App Password](https://support.google.com/accounts/answer/185833?hl=en) for my google account.  This allows Jenkins to authenticate with Google using my Google account, but without knowing my actual password. 
+Install the packages 
++ sendmail-cf
++ heirloom-mailx
 
-This Google stuff should work with any Google account.  There's nothing special about my account.
+Edit the file ``/etc/mail/sendmail.mc``
+At the end of the file you should have a set of configuration options that look something like:
+```
+MASQUERADE_AS(`brainard-jenkins.psych.upenn.edu')dnl
+dnl #
+dnl # masquerade not just the headers, but the envelope as well
+dnl #
+FEATURE(masquerade_envelope)dnl
+dnl #
+dnl # masquerade not just @mydomainalias.com, but @*.mydomainalias.com as well
+dnl #
+FEATURE(masquerade_entire_domain)dnl
+dnl #
+MASQUERADE_DOMAIN(localhost)dnl
+MASQUERADE_DOMAIN(localhost.localdomain)dnl
+MASQUERADE_DOMAIN(ec2-50-112-42-141.us-west-2.compute.amazonaws.com)dnl
+MASQUERADE_DOMAIN(amazonaws.com)dnl
+dnl MASQUERADE_DOMAIN(mydomain.lan)dnl
+MAILER(smtp)dnl
+MAILER(procmail)dnl
+```
+Adapt for your instance.
+
+Enable the service so it starts on boot.
+```
+Start the sendmail service
+```
+service sendmail start
+```
+
+Test mail is working:
+``` 
+mailx -s 'testing' holder@sas.upenn.edu < /dev/null
+```
+Use the ``mailq`` command and tail the /var/log/maillog files to verify delivery.
+This sort of email often gets treated as SPAM.
 
 ## Jenkins SMTP Setup
-We have to fill in a bunch of Jenkins config to point at the G Suite SMTP.  Most of this information comes from the Google G Suite SMPT and App Password pages linked above.
 
 Here's what I did, which seems to be working:
  - Manage Jenkins -> Configure System
  - under Extended E-mail Notification:
-   - for SMTP server enter "smtp.gmail.com"
+   - Make sure ``SMTP server`` is blank
    - choose Advanced
-   - check Use SMTP Authentication
-   - for User Name enter your google account email
-   - for Password enter your App Password from above
-   - check Use SSL
-   - for SMTP port enter 465
+   - verify ``Use SMTP Authentication`` is _unchecked_
    - choose Save
 
 ## Jenkins Git Setup
